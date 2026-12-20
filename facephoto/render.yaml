@@ -1,10 +1,8 @@
-# Blueprint Render: "New +" > "Blueprint" > votre dépôt GitHub.
-# Il faut un plan payant (Starter, 512 Mo / 0,5 CPU) car les photos doivent survivre aux redémarrages (disque persistant).
 services:
   - type: web
     name: facephoto
     runtime: python
-    plan: starter
+    plan: free
     region: frankfurt
     buildCommand: pip install --no-cache-dir -r requirements.txt && python scripts/fetch_models.py
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-access-log --proxy-headers --forwarded-allow-ips='*'
@@ -12,13 +10,9 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.13"
-      - key: MALLOC_ARENA_MAX   # limite la fragmentation mémoire de glibc
+      - key: MALLOC_ARENA_MAX
         value: "2"
       - key: DATA_DIR
-        value: /data
-      - key: SIGNUP_KEY         # facultatif mais recommandé: clé à fournir pour créer un compte photographe
+        value: /tmp/data
+      - key: SIGNUP_KEY
         sync: false
-    disk:
-      name: data
-      mountPath: /data
-      sizeGB: 10
