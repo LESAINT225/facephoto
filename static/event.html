@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Retrouvez vos photos</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head><body>
+<main class="wrap narrow" id="app">
+  <div class="top"><span class="brand">Face<b>Photo</b></span></div>
+  <p class="mute" id="load"><span class="spin"></span>Chargement…</p>
+
+  <section id="s-code" hidden>
+    <h1 id="ev-name"></h1>
+    <p class="mute" id="ev-date"></p>
+    <ol class="steps"><li class="on">1. Code</li><li>2. Selfies</li><li>3. Vos photos</li></ol>
+    <div class="card">
+      <label class="f" for="code">Code d'accès de l'événement</label>
+      <input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <div class="err" id="code-err"></div>
+      <p><button class="btn acc" id="code-go">Continuer</button></p>
+    </div>
+  </section>
+
+  <section id="s-selfie" hidden>
+    <h1 id="ev-name2"></h1>
+    <ol class="steps"><li>1. Code</li><li class="on">2. Selfies</li><li>3. Vos photos</li></ol>
+    <div class="card">
+      <h2>Prenez 1 à 3 selfies</h2>
+      <p class="mute">De face, bien éclairé, sans lunettes de soleil ni masque. Plusieurs angles améliorent le résultat.</p>
+      <div class="cam" id="cam" hidden><video id="video" playsinline muted></video></div>
+      <div class="row">
+        <button class="btn" id="cam-open">Ouvrir la caméra</button>
+        <button class="btn acc" id="cam-snap" hidden>Prendre la photo</button>
+        <button class="btn ghost" id="cam-close" hidden>Fermer la caméra</button>
+        <label class="btn ghost" for="file">Importer une photo</label>
+        <input type="file" id="file" accept="image/*" multiple hidden>
+      </div>
+      <div class="selfies" id="selfies"></div>
+      <label class="chk"><input type="checkbox" id="consent">
+        <span>J'accepte que mon visage soit analysé pour retrouver mes photos. Mes selfies ne sont <b>jamais enregistrés</b> : ils sont traités en mémoire puis oubliés.</span></label>
+      <div class="err" id="sf-err"></div>
+      <p><button class="btn acc" id="search" disabled>Retrouver mes photos</button></p>
+    </div>
+    <p class="mute" id="retention"></p>
+  </section>
+
+  <section id="s-results" hidden>
+    <h1 id="res-title"></h1>
+    <ol class="steps"><li>1. Code</li><li>2. Selfies</li><li class="on">3. Vos photos</li></ol>
+    <div class="row" id="res-bar">
+      <button class="btn acc" id="zip">Tout télécharger (ZIP)</button>
+      <button class="btn ghost" id="again">Nouvelle recherche</button>
+    </div>
+    <p class="mute" id="res-note"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/event.js"></script>
+</body></html>
